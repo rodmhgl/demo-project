@@ -12,6 +12,7 @@ export function createUser(data: CreateUserRequest): User {
     name: data.name,
     email: data.email,
     password: data.password,
+    role: data.role || 'user',
     createdAt: new Date(),
   };
   addUser(user);
