@@ -1,4 +1,4 @@
-# Demo Project
+# Project — applies to this repo
 
 ## Tech Stack
 - Runtime: Node.js with TypeScript (tsx, no build step)
