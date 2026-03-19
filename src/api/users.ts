@@ -2,6 +2,7 @@ import { Router, Request, Response } from 'express';
 import { v4 as uuidv4 } from 'uuid';
 import { CreateUserRequest, User } from '../types';
 import { addUser, getAllUsers, getUser, updateUser, deleteUser } from '../data/store';
+import { authenticate, requireRole } from '../auth/middleware';
 
 const router = Router();
 
@@ -12,6 +13,7 @@ export function createUser(data: CreateUserRequest): User {
     name: data.name,
     email: data.email,
     password: data.password,
+    role: data.role || 'user',
     createdAt: new Date(),
   };
   addUser(user);
@@ -38,7 +40,7 @@ router.post('/', (req: Request, res: Response) => {
   res.status(201).json(user);
 });
 
-router.put('/:id', (req: Request, res: Response) => {
+router.put('/:id', authenticate, requireRole('admin'), (req: Request, res: Response) => {
   const updated = updateUser(req.params.id, req.body);
   if (!updated) {
     res.status(404).json({ error: 'User not found' });
@@ -48,7 +50,7 @@ router.put('/:id', (req: Request, res: Response) => {
 });
 
 // FIXME: Should verify user exists before attempting deletion
-router.delete('/:id', (req: Request, res: Response) => {
+router.delete('/:id', authenticate, requireRole('admin'), (req: Request, res: Response) => {
   deleteUser(req.params.id);
   res.status(204).send();
 });

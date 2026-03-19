@@ -17,7 +17,7 @@ export function login(credentials: LoginRequest): LoginResponse | null {
   }
 
   const token = jwt.sign(
-    { userId: user.id, email: user.email },
+    { userId: user.id, email: user.email, role: user.role },
     JWT_SECRET,
   );
 
